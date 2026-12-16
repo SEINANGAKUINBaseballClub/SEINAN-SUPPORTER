@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#062c1e" />
+  <link rel="manifest" href="manifest.json" />
   <title>西南学院大学硬式野球部 公式サポーターズクラブ｜日本一誇れるチームを目指して</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,6 +59,24 @@
       pointer-events: none;
     }
   </style>
+
+  <!-- OneSignal Web Push SDK -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "03e14ad5-5b1c-4063-8c75-2d50b7da7627",
+        serviceWorkerParam: { scope: "/SEINAN-SUPPORTER/" },
+        serviceWorkerPath: "OneSignalSDKWorker.js",
+        notifyButton: { enable: false }
+      });
+      if (OneSignal.Notifications.permission) {
+        const badge = document.getElementById("header-badge");
+        if (badge) badge.classList.remove("hidden");
+      }
+    });
+  </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
@@ -77,7 +99,6 @@
         <a href="#sns" class="hover:text-seinan-gold transition">公式SNS</a>
         <a href="#news" class="hover:text-seinan-gold transition">お知らせ</a>
         <a href="#card" class="hover:text-seinan-gold transition">デジタル会員証</a>
-        <a href="#support" class="hover:text-seinan-gold transition">応援プラン</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -174,8 +195,8 @@
             </p>
           </div>
 
-          <button onclick="sendTestNotification()" class="w-full py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition cursor-pointer">
-            🔔 自分の端末でテスト通知を体験する
+          <button onclick="openNotifyModal()" class="w-full py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition cursor-pointer">
+            🔔 一斉プッシュ通知の受け取りを登録する
           </button>
         </div>
       </div>
@@ -421,55 +442,6 @@
     </div>
   </section>
 
-  <!-- 応援プラン（野球憲章配慮） -->
-  <section id="support" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-      <p class="text-seinan-accent font-display font-bold tracking-widest text-sm uppercase">SUPPORT & DONATION</p>
-      <h2 class="text-2xl sm:text-3xl font-black text-seinan-dark">応援のカタチ（2つの参加方法）</h2>
-      <p class="text-xs sm:text-sm text-slate-600">
-        学生野球憲章の規定を遵守し、誰もが無料で参加できる情報コミュニティと、OB会・保護者会を通じた公式支援ルートを明確に分けて運営しています。
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <div class="bg-white border-2 border-seinan-primary rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="inline-block bg-seinan-light text-seinan-primary text-xs font-black px-3 py-1 rounded-full mb-3">登録・年会費 0円</span>
-          <h3 class="text-xl font-black text-seinan-dark mb-2">① 公式サポーター会員（無料）</h3>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            保護者・OB・地域の方々・高校生など、西南大野球部を応援してくださるすべての方が対象です。
-          </p>
-          <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
-            <li>✓ 試合開始・YouTubeライブ配信URLのプッシュ通知</li>
-            <li>✓ デジタル会員証の即時発行</li>
-            <li>✓ 西南野球教室・イベントの先行案内</li>
-          </ul>
-        </div>
-        <button onclick="openNotifyModal()" class="w-full py-3 rounded-xl bg-seinan-primary hover:bg-seinan-dark text-white font-bold text-sm transition cursor-pointer">
-          無料で通知登録する
-        </button>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="inline-block bg-seinan-goldLight text-seinan-dark text-xs font-black px-3 py-1 rounded-full mb-3">OB会・保護者会・法人協賛連携</span>
-          <h3 class="text-xl font-black text-seinan-dark mb-2">② 活動資金・道具支援サポーター</h3>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            遠征費や練習道具の充実に向けたご支援は、大学・OB会・保護者会の公式ルートを通じて受け付けております。
-          </p>
-          <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
-            <li>✓ 野球部OB会・保護者会を通じた公式寄付・募金</li>
-            <li>✓ 地域企業様向けスポンサー協賛（配信・イベント連携）</li>
-            <li>✓ 活動報告・お礼状の送付</li>
-          </ul>
-        </div>
-        <a href="#sns" class="block text-center w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
-          公式SNSのDM・お問い合わせへ
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- 応援メッセージボード -->
   <section class="py-16 px-4 bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto">
@@ -517,8 +489,15 @@
         <button onclick="closeNotifyModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        ブラウザ通知をオンにすると、試合開始前やYouTubeライブ配信URLが確定したタイミングでお知らせが届きます（登録無料）。
+        通知をオンにすると、試合開始前やYouTubeライブ配信URLが確定したタイミングでお知らせが届きます（登録無料）。
       </p>
+
+      <!-- iPhone向け案内ボックス（iPhoneブラウザ閲覧時のみ自動表示） -->
+      <div id="ios-pwa-guide" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-1">
+        <p class="font-black">📱 iPhoneで通知を受け取る手順</p>
+        <p class="leading-relaxed">iPhoneではSafariの画面下にある<strong>「共有（□に↑）」＞「ホーム画面に追加」</strong>をタップし、追加されたアプリアイコンから開いて「通知をオンにする」を押してください。</p>
+      </div>
+
       <div class="space-y-2 text-xs font-bold text-slate-700 bg-slate-50 p-3.5 rounded-xl">
         <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-seinan-primary"> 試合開始・ライブ配信URL通知</label>
         <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-seinan-primary"> 試合結果・速報ハイライト</label>
@@ -537,6 +516,15 @@
   </div>
 
   <script>
+    function isIOS() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function isStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
     // ==========================================
     // 1. Googleスプレッドシート連携設定（全3シート）
     // ==========================================
@@ -675,7 +663,6 @@
     }
 
     async function loadSpreadsheetData() {
-      // 0. サイト設定の読み込み（最初に適用してSNS URL等も反映）
       try {
         const res = await fetch(SHEET_CONFIG.settingsCsvUrl);
         if (res.ok) {
@@ -689,11 +676,8 @@
             applySiteSettings(settingsMap);
           }
         }
-      } catch (e) {
-        // 初期値をそのまま使用
-      }
+      } catch (e) {}
 
-      // 1. 試合日程の読み込み
       try {
         const res = await fetch(SHEET_CONFIG.matchesCsvUrl);
         if (!res.ok) throw new Error("Fetch failed");
@@ -718,7 +702,6 @@
         document.getElementById("sheet-sync-status").textContent = "初期データ表示中（公開URL待機）";
       }
 
-      // 2. お知らせの読み込み
       try {
         const res = await fetch(SHEET_CONFIG.newsCsvUrl);
         if (!res.ok) throw new Error("Fetch failed");
@@ -787,44 +770,39 @@
       renderCheers();
     }
 
-    // モーダル・プッシュ通知
+    // モーダル・OneSignal一斉プッシュ通知登録
     function openNotifyModal() {
       document.getElementById("notify-modal").classList.remove("hidden");
+      if (isIOS() && !isStandalone()) {
+        document.getElementById("ios-pwa-guide").classList.remove("hidden");
+      }
     }
     function closeNotifyModal() {
       document.getElementById("notify-modal").classList.add("hidden");
     }
-    async function enablePushNotification() {
+    function enablePushNotification() {
       const msg = document.getElementById("notify-status-msg");
       msg.classList.remove("hidden");
-      if (!("Notification" in window)) {
-        msg.textContent = "お使いのブラウザは通知機能に対応していませんが、登録設定を保存しました！";
+      if (isIOS() && !isStandalone()) {
+        document.getElementById("ios-pwa-guide").classList.remove("hidden");
+        msg.textContent = "※iPhoneでは先に「共有 ＞ ホーム画面に追加」から開くと通知をオンにできます。";
         return;
       }
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        document.getElementById("header-badge").classList.remove("hidden");
-        msg.textContent = "✓ 通知登録が完了しました！試合開始や配信情報をお届けします。";
-        new Notification("西南学院大学硬式野球部 サポーターズクラブ", {
-          body: "通知登録ありがとうございます！日本一誇れるチームを目指して共に戦いましょう！"
-        });
-      } else {
-        msg.textContent = "ブラウザ設定で通知がブロックされています。アドレスバーの鍵アイコンから許可できます。";
-      }
-    }
-    async function sendTestNotification() {
-      if (!("Notification" in window)) {
-        alert("テスト通知：まもなく九州六大学野球のライブ配信が始まります！");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        new Notification("⚾【テスト通知】西南学院大学硬式野球部", {
-          body: "まもなく試合開始！YouTube公式ライブ配信のURLが確定しました。"
-        });
-      } else {
-        alert("通知が許可されていないため、画面上でプレビューを表示しました。");
-      }
+      msg.textContent = "通知許可ダイアログを表示しています...";
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          if (OneSignal.Notifications.permission) {
+            document.getElementById("header-badge").classList.remove("hidden");
+            msg.textContent = "✓ 一斉プッシュ通知の登録が完了しました！試合開始や配信URLをお届けします。";
+          } else {
+            msg.textContent = "通知が許可されませんでした。端末・ブラウザの設定から通知をオンにしてください。";
+          }
+        } catch (err) {
+          msg.textContent = "通知登録中にエラーが発生しました。ページを再読み込みしてお試しください。";
+        }
+      });
     }
 
     // 初期実行
