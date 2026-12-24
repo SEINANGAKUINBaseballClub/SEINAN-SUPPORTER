@@ -84,6 +84,7 @@
         <a href="#schedule" class="hover:text-seinan-gold transition">試合・配信</a>
         <a href="#sns" class="hover:text-seinan-gold transition">公式SNS</a>
         <a href="#news" class="hover:text-seinan-gold transition">お知らせ</a>
+        <a href="#exclusive" class="hover:text-seinan-gold transition">限定コンテンツ</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -359,6 +360,23 @@
     <div id="news-list" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
+  <!-- HP限定コンテンツ -->
+  <section id="exclusive" class="py-16 px-4 bg-gradient-to-br from-seinan-dark via-[#083826] to-seinan-dark text-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="text-seinan-gold font-display font-bold tracking-widest text-sm uppercase">SUPPORTERS ONLY</p>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">サポーター限定コンテンツ</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300">
+          SNSには載らない限定コラム・舞台裏・限定公開動画をお届けします。
+        </p>
+      </div>
+
+      <div id="exclusive-list" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
   <!-- 応援メッセージボード -->
   <section class="py-16 px-4 bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto">
@@ -443,12 +461,13 @@
     }
 
     // ==========================================
-    // 1. Googleスプレッドシート連携設定（全3シート）
+    // 1. Googleスプレッドシート連携設定（全4シート）
     // ==========================================
     const SHEET_CONFIG = {
       matchesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1&single=true&output=csv",
       newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=2&single=true&output=csv",
-      settingsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=3&single=true&output=csv"
+      settingsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=3&single=true&output=csv",
+      exclusiveCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1393633842&single=true&output=csv"
     };
 
     let DEFAULT_YOUTUBE_URL = "https://www.youtube.com/@%E8%A5%BF%E5%8D%97%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%E7%A1%AC%E5%BC%8F%E9%87%8E%E7%90%83";
@@ -463,6 +482,16 @@
       { date: "2026/12/13", category: "TEAM", title: "公式サポーターズクラブWebサイトを開設しました！", body: "日本一誇れるチームを目指して、試合配信通知やチームの最新情報をお届けします。" },
       { date: "2026/12/20", category: "EVENT", title: "第5回 西南野球教室 開催のお知らせ", body: "地域の子どもたちに向けた野球教室を開催します。詳細は随時更新いたします。" },
       { date: "2026/12/25", category: "MEDIA", title: "公式YouTube「西南の部屋」最新回を公開！", body: "選手たちの素顔やチームの魅力に迫る人気企画をぜひご覧ください。" }
+    ];
+
+    const FALLBACK_EXCLUSIVE = [
+      {
+        date: "2026/12/24",
+        category: "限定コラム",
+        title: "クリエイティブチーム運営の裏側",
+        summary: "試合配信やSNS企画、西福戦・野球教室の運営で大切にしている想いをまとめました。",
+        url: ""
+      }
     ];
 
     function parseCSV(text) {
@@ -575,6 +604,28 @@
       `).join("");
     }
 
+    function renderExclusive(items) {
+      const container = document.getElementById("exclusive-list");
+      if (!container) return;
+      container.innerHTML = items.map(item => `
+        <article class="bg-white/5 border border-seinan-gold/30 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold text-slate-300">${item.date}</span>
+              <span class="text-[11px] font-black bg-seinan-gold text-seinan-dark px-2.5 py-0.5 rounded-full">HP限定 / ${item.category}</span>
+            </div>
+            <h3 class="text-lg font-black text-white leading-snug">${item.title}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>
+          </div>
+          ${item.url ? `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-xl bg-seinan-gold hover:bg-yellow-500 text-seinan-dark text-xs font-black transition">
+              限定コンテンツを見る →
+            </a>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
     async function loadSpreadsheetData() {
       try {
         const res = await fetch(SHEET_CONFIG.settingsCsvUrl);
@@ -631,6 +682,26 @@
         }
       } catch (e) {
         renderNews(FALLBACK_NEWS);
+      }
+
+      try {
+        const res = await fetch(SHEET_CONFIG.exclusiveCsvUrl);
+        if (!res.ok) throw new Error("Fetch failed");
+        const text = await res.text();
+        const rows = parseCSV(text);
+        const parsed = rows.slice(1)
+          .map(r => ({
+            date: r[0] || "",
+            category: r[1] || "限定",
+            title: r[2] || "",
+            summary: r[3] || "",
+            url: r[4] || "",
+            status: (r[5] || "").toUpperCase()
+          }))
+          .filter(item => item.status === "OPEN" && item.title);
+        renderExclusive(parsed.length > 0 ? parsed : FALLBACK_EXCLUSIVE);
+      } catch (e) {
+        renderExclusive(FALLBACK_EXCLUSIVE);
       }
     }
 
