@@ -85,6 +85,7 @@
         <a href="#sns" class="hover:text-seinan-gold transition">公式SNS</a>
         <a href="#news" class="hover:text-seinan-gold transition">お知らせ</a>
         <a href="#exclusive" class="hover:text-seinan-gold transition">限定コンテンツ</a>
+        <a href="#cheers" class="hover:text-seinan-gold transition">応援メッセージ</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -186,7 +187,7 @@
     </div>
   </section>
 
-  <!-- チーム理念・ビジョン（SEINAN BASEBALL TEAM PHILOSOPHY） -->
+  <!-- チーム理念・ビジョン -->
   <section id="philosophy" class="py-16 px-4 bg-white border-b border-slate-200">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
@@ -377,25 +378,22 @@
     </div>
   </section>
 
-  <!-- 応援メッセージボード -->
-  <section class="py-16 px-4 bg-white border-t border-slate-200">
+  <!-- 応援メッセージボード（スプレッドシート自動連携） -->
+  <section id="cheers" class="py-16 px-4 bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto">
       <div class="text-center mb-8">
         <p class="text-seinan-accent font-display font-bold tracking-widest text-sm uppercase">CHEER MESSAGE</p>
         <h2 class="text-2xl sm:text-3xl font-black text-seinan-dark">選手たちへ応援メッセージを送ろう</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+          いただいたメッセージは運営スタッフの確認後に掲載されます。
+        </p>
+        <!-- GoogleフォームのURLを設定するとボタンが表示されます -->
+        <div id="cheer-form-btn-wrap" class="hidden mt-5">
+          <a id="cheer-form-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-seinan-gold hover:bg-yellow-500 text-seinan-dark font-black text-sm px-6 py-3 rounded-xl shadow transition">
+            ✉ 応援メッセージを投稿する
+          </a>
+        </div>
       </div>
-
-      <form onsubmit="addCheerMessage(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-8 space-y-3">
-        <div class="grid sm:grid-cols-3 gap-3">
-          <input id="cheer-author" type="text" required placeholder="お名前（例：OB 〇〇期）" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
-          <input id="cheer-text" type="text" required placeholder="応援メッセージを入力（例：リーグ戦優勝応援しています！）" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
-        </div>
-        <div class="flex justify-end">
-          <button type="submit" class="bg-seinan-gold hover:bg-yellow-500 text-seinan-dark font-black text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
-            メッセージを投稿する
-          </button>
-        </div>
-      </form>
 
       <div id="cheer-list" class="space-y-3"></div>
     </div>
@@ -461,14 +459,18 @@
     }
 
     // ==========================================
-    // 1. Googleスプレッドシート連携設定（全4シート）
+    // 1. Googleスプレッドシート連携設定（全5シート）
     // ==========================================
     const SHEET_CONFIG = {
       matchesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1&single=true&output=csv",
       newsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=2&single=true&output=csv",
       settingsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=3&single=true&output=csv",
-      exclusiveCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1393633842&single=true&output=csv"
+      exclusiveCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1393633842&single=true&output=csv",
+      cheersCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=1546377434&single=true&output=csv"
     };
+
+    // Googleフォームを作成したらここにURLを入れると投稿ボタンが表示されます
+    const CHEER_FORM_URL = "";
 
     let DEFAULT_YOUTUBE_URL = "https://www.youtube.com/@%E8%A5%BF%E5%8D%97%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%E7%A1%AC%E5%BC%8F%E9%87%8E%E7%90%83";
 
@@ -492,6 +494,11 @@
         summary: "試合配信やSNS企画、西福戦・野球教室の運営で大切にしている想いをまとめました。",
         url: ""
       }
+    ];
+
+    const FALLBACK_CHEERS = [
+      { author: "西新商店街サポーター", text: "いつも朝の清掃活動ありがとうございます！春のリーグ戦も球場に応援に行きます！", time: "2026/12/25" },
+      { author: "野球部OB", text: "YouTube配信いつも楽しみに見ています。日本一誇れるチームを目指して頑張ってください！", time: "2026/12/25" }
     ];
 
     function parseCSV(text) {
@@ -626,6 +633,20 @@
       `).join("");
     }
 
+    function renderCheers(cheers) {
+      const container = document.getElementById("cheer-list");
+      if (!container) return;
+      container.innerHTML = cheers.map(c => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-black text-seinan-primary mb-1">${c.author}</p>
+            <p class="text-sm text-slate-800">${c.text}</p>
+          </div>
+          <span class="text-[11px] text-slate-400 shrink-0">${c.time}</span>
+        </div>
+      `).join("");
+    }
+
     async function loadSpreadsheetData() {
       try {
         const res = await fetch(SHEET_CONFIG.settingsCsvUrl);
@@ -703,38 +724,26 @@
       } catch (e) {
         renderExclusive(FALLBACK_EXCLUSIVE);
       }
-    }
 
-    // 応援メッセージボード
-    const defaultCheers = [
-      { author: "西新商店街サポーター", text: "いつも朝の清掃活動ありがとうございます！春のリーグ戦も球場に応援に行きます！", time: "2時間前" },
-      { author: "野球部OB", text: "YouTube配信いつも楽しみに見ています。日本一誇れるチームを目指して頑張ってください！", time: "昨日" }
-    ];
-
-    function renderCheers() {
-      const saved = JSON.parse(localStorage.getItem("seinan_cheers") || "null") || defaultCheers;
-      document.getElementById("cheer-list").innerHTML = saved.map(c => `
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start justify-between gap-4">
-          <div>
-            <p class="text-xs font-black text-seinan-primary mb-1">${c.author}</p>
-            <p class="text-sm text-slate-800">${c.text}</p>
-          </div>
-          <span class="text-[11px] text-slate-400 shrink-0">${c.time}</span>
-        </div>
-      `).join("");
-    }
-
-    function addCheerMessage(e) {
-      e.preventDefault();
-      const author = document.getElementById("cheer-author").value.trim();
-      const text = document.getElementById("cheer-text").value.trim();
-      if (!author || !text) return;
-      const saved = JSON.parse(localStorage.getItem("seinan_cheers") || "null") || defaultCheers;
-      saved.unshift({ author, text, time: "たった今" });
-      localStorage.setItem("seinan_cheers", JSON.stringify(saved));
-      document.getElementById("cheer-author").value = "";
-      document.getElementById("cheer-text").value = "";
-      renderCheers();
+      try {
+        const res = await fetch(SHEET_CONFIG.cheersCsvUrl);
+        if (!res.ok) throw new Error("Fetch failed");
+        const text = await res.text();
+        const rows = parseCSV(text);
+        const approved = rows.slice(1)
+          .map(r => ({
+            time: r[0] || "",
+            author: r[1] || "サポーター",
+            text: r[2] || "",
+            status: (r[3] || "").toUpperCase()
+          }))
+          .filter(item => item.status === "APPROVED" && item.text)
+          .reverse()
+          .slice(0, 20);
+        renderCheers(approved.length > 0 ? approved : FALLBACK_CHEERS);
+      } catch (e) {
+        renderCheers(FALLBACK_CHEERS);
+      }
     }
 
     // モーダル・OneSignal一斉プッシュ通知登録
@@ -773,8 +782,11 @@
     }
 
     // 初期実行
+    if (CHEER_FORM_URL) {
+      document.getElementById("cheer-form-link").href = CHEER_FORM_URL;
+      document.getElementById("cheer-form-btn-wrap").classList.remove("hidden");
+    }
     loadSpreadsheetData();
-    renderCheers();
   </script>
 </body>
 </html>
