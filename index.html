@@ -379,33 +379,7 @@
     <div id="news-list" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- デジタル会員証セクション -->
-  <section id="card" class="py-16 px-4 bg-seinan-light/60 border-y border-seinan-primary/10">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-5 space-y-4">
-        <p class="text-seinan-accent font-display font-bold tracking-widest text-sm uppercase">DIGITAL MEMBER CARD</p>
-        <h2 class="text-2xl sm:text-3xl font-black text-seinan-dark">サポーターズデジタル会員証</h2>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          お名前（ニックネーム可）と応援区分を入力すると、あなた専用のデジタル会員証をその場で発行します。
-        </p>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">お名前・ニックネーム</label>
-            <input id="member-name-input" type="text" placeholder="例：西南 太郎" oninput="updateMemberCard()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-seinan-primary" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">サポーター区分</label>
-            <select id="member-role-input" onchange="updateMemberCard()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-seinan-primary">
-              <option value="GENERAL SUPPORTER">一般サポーター・地域ファン</option>
-              <option value="ALUMNI / OB・OG">野球部OB・OG / 大学卒業生</option>
-              <option value="FAMILY SUPPORTER">現役部員 保護者・ご家族</option>
-              <option value="FUTURE PLAYER">高校球児・進学希望者</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
+ 
       <div class="lg:col-span-7 flex justify-center">
         <div class="w-full max-w-md card-shine text-white rounded-3xl p-7 shadow-2xl border border-seinan-gold/40">
           <div class="flex items-center justify-between mb-6">
