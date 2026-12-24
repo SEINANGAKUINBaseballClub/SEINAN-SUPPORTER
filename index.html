@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="西南サポーターズクラブ" />
   <meta name="theme-color" content="#062c1e" />
   <link rel="manifest" href="manifest.json" />
- <link rel="apple-touch-icon" href="西南ロゴ.JPG" />
+  <link rel="apple-touch-icon" href="西南ロゴ.JPG" />
   <title>西南学院大学硬式野球部 公式サポーターズクラブ｜日本一誇れるチームを目指して</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,22 +43,6 @@
       background-image: radial-gradient(circle at 80% 20%, rgba(21, 128, 61, 0.35) 0%, transparent 45%),
                         radial-gradient(circle at 15% 85%, rgba(200, 169, 81, 0.2) 0%, transparent 40%),
                         repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 10px);
-    }
-    .card-shine {
-      background: linear-gradient(135deg, #062c1e 0%, #0d5c40 55%, #062c1e 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .card-shine::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(to bottom right, rgba(255,255,255,0) 40%, rgba(200,169,81,0.18) 50%, rgba(255,255,255,0) 60%);
-      transform: rotate(25deg);
-      pointer-events: none;
     }
   </style>
 
@@ -100,7 +84,6 @@
         <a href="#schedule" class="hover:text-seinan-gold transition">試合・配信</a>
         <a href="#sns" class="hover:text-seinan-gold transition">公式SNS</a>
         <a href="#news" class="hover:text-seinan-gold transition">お知らせ</a>
-        <a href="#card" class="hover:text-seinan-gold transition">デジタル会員証</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -140,9 +123,6 @@
             </svg>
             無料でプッシュ通知を受け取る
           </button>
-          <a href="#card" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition">
-            デジタル会員証を発行する
-          </a>
         </div>
 
         <!-- 公式SNSクイックアクセス -->
@@ -379,39 +359,6 @@
     <div id="news-list" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
- 
-      <div class="lg:col-span-7 flex justify-center">
-        <div class="w-full max-w-md card-shine text-white rounded-3xl p-7 shadow-2xl border border-seinan-gold/40">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <p class="text-[10px] tracking-widest text-seinan-gold font-bold">SEINAN GAKUIN UNIV. BASEBALL</p>
-              <p class="text-lg font-black tracking-tight">OFFICIAL SUPPORTER</p>
-            </div>
-            <div class="w-11 h-11 rounded-full bg-seinan-gold text-seinan-dark font-display font-bold flex items-center justify-center text-xl shadow">
-              SB
-            </div>
-          </div>
-
-          <div class="space-y-1 mb-6">
-            <p class="text-[11px] text-seinan-goldLight font-bold tracking-wider" id="card-role">GENERAL SUPPORTER</p>
-            <p class="text-2xl sm:text-3xl font-black tracking-wide" id="card-name">SEINAN SUPPORTER</p>
-          </div>
-
-          <div class="flex items-end justify-between pt-4 border-t border-white/15 text-xs">
-            <div>
-              <p class="text-[10px] text-slate-300">MEMBER NO.</p>
-              <p class="font-display font-bold tracking-widest text-seinan-gold" id="card-number">SB-2026-0113</p>
-            </div>
-            <div class="text-right">
-              <p class="text-[10px] text-slate-300">SLOGAN</p>
-              <p id="cfg-card-slogan" class="font-bold">日本一誇れるチームを目指して</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 応援メッセージボード -->
   <section class="py-16 px-4 bg-white border-t border-slate-200">
     <div class="max-w-4xl mx-auto">
@@ -563,10 +510,6 @@
       setText("cfg-vision-body", "vision_body");
       setText("cfg-slogan-text", "slogan_text");
 
-      if (settingsMap["hero_title_1"] && settingsMap["hero_title_2"]) {
-        document.getElementById("cfg-card-slogan").textContent = settingsMap["hero_title_1"] + settingsMap["hero_title_2"];
-      }
-
       if (settingsMap["guidelines_list"]) {
         const container = document.getElementById("cfg-guidelines-list");
         const items = settingsMap["guidelines_list"].split(/[,、]/).map(s => s.trim()).filter(Boolean);
@@ -688,19 +631,6 @@
         }
       } catch (e) {
         renderNews(FALLBACK_NEWS);
-      }
-    }
-
-    // デジタル会員証のリアルタイム更新
-    function updateMemberCard() {
-      const nameVal = document.getElementById("member-name-input").value.trim();
-      const roleVal = document.getElementById("member-role-input").value;
-      document.getElementById("card-name").textContent = nameVal || "SEINAN SUPPORTER";
-      document.getElementById("card-role").textContent = roleVal;
-      if (nameVal) {
-        let hash = 0;
-        for (let i = 0; i < nameVal.length; i++) hash = (hash * 31 + nameVal.charCodeAt(i)) % 9000 + 1000;
-        document.getElementById("card-number").textContent = `SB-2026-${hash}`;
       }
     }
 
