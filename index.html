@@ -299,9 +299,6 @@
         <h2 class="text-2xl sm:text-3xl font-black text-seinan-dark">試合日程・ライブ配信</h2>
       </div>
       <div class="flex items-center gap-3">
-        <span id="sheet-sync-status" class="text-[11px] bg-emerald-100 text-seinan-primary px-3 py-1 rounded-full font-bold">
-          スプレッドシート読み込み中...
-        </span>
         <button onclick="openNotifyModal()" class="text-sm font-bold text-seinan-primary hover:underline cursor-pointer">
           配信開始の通知を設定する →
         </button>
@@ -370,16 +367,13 @@
     </div>
   </section>
 
-  <!-- お知らせ・活動ニュース（スプレッドシート自動連携） -->
+  <!-- お知らせ・活動ニュース -->
   <section id="news" class="py-16 px-4 max-w-6xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
       <div>
         <p class="text-seinan-accent font-display font-bold tracking-widest text-sm uppercase">NEWS & TOPICS</p>
         <h2 class="text-2xl sm:text-3xl font-black text-seinan-dark">お知らせ・イベント情報</h2>
       </div>
-      <span id="news-sync-status" class="text-[11px] bg-emerald-100 text-seinan-primary px-3 py-1 rounded-full font-bold">
-        スプレッドシート読み込み中...
-      </span>
     </div>
 
     <div id="news-list" class="grid md:grid-cols-3 gap-6"></div>
@@ -695,13 +689,11 @@
             url: r[5] || ""
           }));
           renderMatches(parsed);
-          document.getElementById("sheet-sync-status").textContent = "✓ Googleスプレッドシート自動連携中";
         } else {
           renderMatches(FALLBACK_MATCHES);
         }
       } catch (e) {
         renderMatches(FALLBACK_MATCHES);
-        document.getElementById("sheet-sync-status").textContent = "初期データ表示中（公開URL待機）";
       }
 
       try {
@@ -717,13 +709,11 @@
             body: r[3] || ""
           }));
           renderNews(parsed);
-          document.getElementById("news-sync-status").textContent = "✓ Googleスプレッドシート自動連携中";
         } else {
           renderNews(FALLBACK_NEWS);
         }
       } catch (e) {
         renderNews(FALLBACK_NEWS);
-        document.getElementById("news-sync-status").textContent = "初期データ表示中（公開URL待機）";
       }
     }
 
