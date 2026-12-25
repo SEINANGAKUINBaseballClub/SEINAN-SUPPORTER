@@ -495,6 +495,8 @@
       cheersCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-yWHQHKszA7L_Qw0RmSBcECtnAGOVo6wRIcT0SbEE-YtPS1_eo3sVepYzNRRsCAnml3LXnyc-l4Sp/pub?gid=37859162&single=true&output=csv"
     };
 
+    const NOTIFY_LOG_GAS_URL = "https://script.google.com/macros/s/AKfycbzX-EEUwzBj5h1mahkUYqqZ714wJha_sKztd-yZq_exWw2jMY2WuCqXl3XLc4g8EmHY/exec";
+
     let DEFAULT_YOUTUBE_URL = "https://www.youtube.com/@%E8%A5%BF%E5%8D%97%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%E7%A1%AC%E5%BC%8F%E9%87%8E%E7%90%83";
 
     const FALLBACK_MATCHES = [
@@ -769,7 +771,7 @@
       }
     }
 
-    // モーダル・OneSignalタグ付きプッシュ通知登録
+    // モーダル・OneSignalタグ付きプッシュ通知登録＋スプレッドシートログ記録
     function openNotifyModal() {
       document.getElementById("notify-modal").classList.remove("hidden");
       if (isIOS() && !isStandalone()) {
@@ -809,6 +811,15 @@
           await OneSignal.Notifications.requestPermission();
           if (OneSignal.Notifications.permission) {
             OneSignal.User.addTags(tags);
+
+            // スプレッドシート（通知登録ログ）にも集計用として記録
+            fetch(NOTIFY_LOG_GAS_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify(tags)
+            }).catch(() => {});
+
             document.getElementById("header-badge").classList.remove("hidden");
             msg.textContent = "✓ 登録が完了しました！選んだ区分に合わせてお知らせをお届けします。";
           } else {
