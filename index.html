@@ -614,15 +614,27 @@ function renderMatches(matches) {
              </div>`
           : "";
 
-        const linkLabel = st === "END"
-          ? "試合詳細を見る（外部リンクに移行します）"
-          : "YouTube配信を観る";
-
-        const linkButton = `
-          <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
-            ${linkLabel}
-          </a>
-        `;
+        let linkButtons = "";
+        if (st === "END") {
+          linkButtons = `
+            <div class="mt-4 space-y-2">
+              <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
+                試合詳細を見る（外部リンクに移行します）
+              </a>
+              ${m.highlightUrl ? `
+                <a href="${m.highlightUrl}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-xl bg-seinan-gold hover:bg-yellow-500 text-seinan-dark text-xs font-black transition">
+                  ▶ ハイライト動画を見る
+                </a>
+              ` : ""}
+            </div>
+          `;
+        } else {
+          linkButtons = `
+            <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
+              YouTube配信を観る
+            </a>
+          `;
+        }
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
@@ -636,7 +648,7 @@ function renderMatches(matches) {
               <p class="text-xs text-slate-600">📍 ${m.venue}</p>
               ${scoreBlock}
             </div>
-            ${linkButton}
+            ${linkButtons}
           </div>
         `;
       }).join("");
