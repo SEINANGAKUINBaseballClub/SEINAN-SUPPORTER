@@ -584,7 +584,7 @@
       }
     }
 
-    function renderMatches(matches) {
+function renderMatches(matches) {
       const container = document.getElementById("match-list");
       container.innerHTML = matches.map(m => {
         const st = (m.status || "UPCOMING").toUpperCase();
@@ -614,11 +614,15 @@
              </div>`
           : "";
 
-        const linkButton = st !== "END"
-          ? `<a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
-               試合詳細を見る（外部リンクに移行します）
-             </a>`
-          : "";
+        const linkLabel = st === "END"
+          ? "試合詳細を見る（外部リンクに移行します）"
+          : "YouTube配信を観る";
+
+        const linkButton = `
+          <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
+            ${linkLabel}
+          </a>
+        `;
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
