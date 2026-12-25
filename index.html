@@ -74,7 +74,7 @@
           SB
         </div>
         <div>
-          <p class="text-[10px] tracking-widest text-seinan-gold font-bold uppercase">西南学院大学硬式野球部公式サポーターズクラブ</p>
+          <p class="text-[10px] tracking-widest text-seinan-gold font-bold uppercase">SEINAN GAKUIN UNIV. BASEBALL</p>
           <p class="text-sm sm:text-base font-black tracking-tight leading-none">TEAM SEINAN</p>
         </div>
       </a>
@@ -424,7 +424,7 @@
     </div>
   </footer>
 
-  <!-- プッシュ通知登録モーダル -->
+  <!-- プッシュ通知登録モーダル（属性＋通知ジャンル登録対応） -->
   <div id="notify-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -432,7 +432,7 @@
         <button onclick="closeNotifyModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        通知をオンにすると、試合開始前やYouTubeライブ配信URLが確定したタイミングでお知らせが届きます（登録無料）。
+        立場と受け取りたい通知を選ぶと、あなたに合った最新情報をお届けします（登録無料・個人情報不要）。
       </p>
 
       <!-- iPhone向け案内ボックス（iPhoneブラウザ閲覧時のみ自動表示） -->
@@ -441,11 +441,27 @@
         <p class="leading-relaxed">iPhoneではSafariの画面下にある<strong>「共有（□に↑）」＞「ホーム画面に追加」</strong>をタップし、追加されたアプリアイコンから開いて「通知をオンにする」を押してください。</p>
       </div>
 
-      <div class="space-y-2 text-xs font-bold text-slate-700 bg-slate-50 p-3.5 rounded-xl">
-        <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-seinan-primary"> 試合開始・ライブ配信URL通知</label>
-        <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-seinan-primary"> 試合結果・速報ハイライト</label>
-        <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-seinan-primary"> 西南野球教室・イベント案内</label>
+      <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl">
+        <div class="space-y-1">
+          <label for="subscriber-role" class="block text-xs font-black text-seinan-dark">あなたの立場を教えてください</label>
+          <select id="subscriber-role" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-seinan-primary">
+            <option value="">選択してください</option>
+            <option value="student">在学生（西南生）</option>
+            <option value="ob">OB・OG</option>
+            <option value="family">保護者・ご家族</option>
+            <option value="local">地域の方</option>
+            <option value="fan">ファン・その他</option>
+          </select>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-200 text-xs font-bold text-slate-700">
+          <p class="font-black text-seinan-dark">受け取りたい通知</p>
+          <label class="flex items-center gap-2"><input id="chk-live" type="checkbox" checked class="accent-seinan-primary"> 試合開始・ライブ配信URL通知</label>
+          <label class="flex items-center gap-2"><input id="chk-result" type="checkbox" checked class="accent-seinan-primary"> 試合結果・速報ハイライト</label>
+          <label class="flex items-center gap-2"><input id="chk-event" type="checkbox" checked class="accent-seinan-primary"> 西南野球教室・イベント案内</label>
+        </div>
       </div>
+
       <div class="flex gap-2 pt-2">
         <button onclick="enablePushNotification()" class="flex-1 bg-seinan-primary hover:bg-seinan-dark text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
           通知をオンにする
@@ -753,7 +769,7 @@
       }
     }
 
-    // モーダル・OneSignal一斉プッシュ通知登録
+    // モーダル・OneSignalタグ付きプッシュ通知登録
     function openNotifyModal() {
       document.getElementById("notify-modal").classList.remove("hidden");
       if (isIOS() && !isStandalone()) {
@@ -765,20 +781,36 @@
     }
     function enablePushNotification() {
       const msg = document.getElementById("notify-status-msg");
+      const role = document.getElementById("subscriber-role").value;
       msg.classList.remove("hidden");
+
+      if (!role) {
+        msg.textContent = "※先に「あなたの立場」を選択してください。";
+        return;
+      }
+
       if (isIOS() && !isStandalone()) {
         document.getElementById("ios-pwa-guide").classList.remove("hidden");
         msg.textContent = "※iPhoneでは先に「共有 ＞ ホーム画面に追加」から開くと通知をオンにできます。";
         return;
       }
+
+      const tags = {
+        role: role,
+        notify_live: document.getElementById("chk-live").checked ? "true" : "false",
+        notify_result: document.getElementById("chk-result").checked ? "true" : "false",
+        notify_event: document.getElementById("chk-event").checked ? "true" : "false"
+      };
+
       msg.textContent = "通知許可ダイアログを表示しています...";
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       OneSignalDeferred.push(async function(OneSignal) {
         try {
           await OneSignal.Notifications.requestPermission();
           if (OneSignal.Notifications.permission) {
+            OneSignal.User.addTags(tags);
             document.getElementById("header-badge").classList.remove("hidden");
-            msg.textContent = "✓ 一斉プッシュ通知の登録が完了しました！試合開始や配信URLをお届けします。";
+            msg.textContent = "✓ 登録が完了しました！選んだ区分に合わせてお知らせをお届けします。";
           } else {
             msg.textContent = "通知が許可されませんでした。端末・ブラウザの設定から通知をオンにしてください。";
           }
