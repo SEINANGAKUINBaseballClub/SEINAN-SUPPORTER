@@ -74,7 +74,7 @@
           SB
         </div>
         <div>
-          <p class="text-[10px] tracking-widest text-seinan-gold font-bold uppercase">西南学院大学硬式野球部公式サポーターズクラブ</p>
+          <p class="text-[10px] tracking-widest text-seinan-gold font-bold uppercase">SEINAN GAKUIN UNIV. BASEBALL</p>
           <p class="text-sm sm:text-base font-black tracking-tight leading-none">TEAM SEINAN</p>
         </div>
       </a>
@@ -491,9 +491,9 @@
     let DEFAULT_YOUTUBE_URL = "https://www.youtube.com/@%E8%A5%BF%E5%8D%97%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%E7%A1%AC%E5%BC%8F%E9%87%8E%E7%90%83";
 
     const FALLBACK_MATCHES = [
-      { date: "2027/04/05", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "小郡市球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" },
-      { date: "2027/04/06", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "久留米市球場 10:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" },
-      { date: "2027/04/12", tournament: "九州六大学野球 春季リーグ戦", opponent: "北九州市立大学", venue: "北九州市民球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" }
+      { date: "2027/04/05", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "小郡市球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "", highlightUrl: "" },
+      { date: "2027/04/06", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "久留米市球場 10:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "", highlightUrl: "" },
+      { date: "2027/04/12", tournament: "九州六大学野球 春季リーグ戦", opponent: "北九州市立大学", venue: "北九州市民球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "", highlightUrl: "" }
     ];
 
     const FALLBACK_NEWS = [
@@ -584,7 +584,7 @@
       }
     }
 
-function renderMatches(matches) {
+    function renderMatches(matches) {
       const container = document.getElementById("match-list");
       container.innerHTML = matches.map(m => {
         const st = (m.status || "UPCOMING").toUpperCase();
@@ -734,7 +734,8 @@ function renderMatches(matches) {
             status: r[4] || "UPCOMING",
             url: r[5] || "",
             score: r[6] || "",
-            result: r[7] || ""
+            result: r[7] || "",
+            highlightUrl: r[8] || ""
           }));
           renderMatches(parsed);
         } else {
