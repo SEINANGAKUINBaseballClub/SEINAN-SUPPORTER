@@ -605,7 +605,7 @@
           : "";
 
         const scoreBlock = m.score
-          ? `<div class="mb-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+          ? `<div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
                <span class="text-xs font-bold text-slate-500">試合結果</span>
                <div class="flex items-center gap-2">
                  ${resultBadge}
@@ -614,7 +614,11 @@
              </div>`
           : "";
 
-        const btnLabel = st === "END" ? "▶ アーカイブ配信を見る" : "▶ YouTube公式配信を見る";
+        const linkButton = st !== "END"
+          ? `<a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="mt-4 block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
+               試合詳細を見る（外部リンクに移行します）
+             </a>`
+          : "";
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
@@ -625,12 +629,10 @@
               </div>
               <p class="text-xs font-bold text-seinan-accent mb-1">${m.tournament}</p>
               <h3 class="text-xl font-black text-seinan-dark mb-2">vs ${m.opponent}</h3>
-              <p class="text-xs text-slate-600 mb-3">📍 ${m.venue}</p>
+              <p class="text-xs text-slate-600">📍 ${m.venue}</p>
               ${scoreBlock}
             </div>
-            <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
-              ${btnLabel}
-            </a>
+            ${linkButton}
           </div>
         `;
       }).join("");
