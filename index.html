@@ -491,9 +491,9 @@
     let DEFAULT_YOUTUBE_URL = "https://www.youtube.com/@%E8%A5%BF%E5%8D%97%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%E7%A1%AC%E5%BC%8F%E9%87%8E%E7%90%83";
 
     const FALLBACK_MATCHES = [
-      { date: "2027/04/05", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "小郡市球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL },
-      { date: "2027/04/06", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "久留米市球場 10:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL },
-      { date: "2027/04/12", tournament: "九州六大学野球 春季リーグ戦", opponent: "北九州市立大学", venue: "北九州市民球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL }
+      { date: "2027/04/05", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "小郡市球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" },
+      { date: "2027/04/06", tournament: "九州六大学野球 春季リーグ戦", opponent: "福岡大学", venue: "久留米市球場 10:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" },
+      { date: "2027/04/12", tournament: "九州六大学野球 春季リーグ戦", opponent: "北九州市立大学", venue: "北九州市民球場 13:00", status: "UPCOMING", url: DEFAULT_YOUTUBE_URL, score: "", result: "" }
     ];
 
     const FALLBACK_NEWS = [
@@ -594,6 +594,28 @@
           ? "bg-slate-200 text-slate-600"
           : "bg-emerald-100 text-seinan-primary";
         const badgeLabel = st === "LIVE" ? "● LIVE配信中" : st === "END" ? "試合終了" : "UPCOMING";
+
+        const res = (m.result || "").toUpperCase();
+        const resultBadge = res === "WIN"
+          ? `<span class="text-[11px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded">WIN</span>`
+          : res === "LOSE"
+          ? `<span class="text-[11px] font-black bg-slate-500 text-white px-2 py-0.5 rounded">LOSE</span>`
+          : res === "DRAW"
+          ? `<span class="text-[11px] font-black bg-amber-500 text-white px-2 py-0.5 rounded">DRAW</span>`
+          : "";
+
+        const scoreBlock = m.score
+          ? `<div class="mb-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center justify-between">
+               <span class="text-xs font-bold text-slate-500">試合結果</span>
+               <div class="flex items-center gap-2">
+                 ${resultBadge}
+                 <span class="text-lg font-display font-bold text-seinan-dark">${m.score}</span>
+               </div>
+             </div>`
+          : "";
+
+        const btnLabel = st === "END" ? "▶ アーカイブ配信を見る" : "▶ YouTube公式配信を見る";
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between">
             <div>
@@ -603,10 +625,11 @@
               </div>
               <p class="text-xs font-bold text-seinan-accent mb-1">${m.tournament}</p>
               <h3 class="text-xl font-black text-seinan-dark mb-2">vs ${m.opponent}</h3>
-              <p class="text-xs text-slate-600 mb-4">📍 ${m.venue}</p>
+              <p class="text-xs text-slate-600 mb-3">📍 ${m.venue}</p>
+              ${scoreBlock}
             </div>
             <a href="${m.url || DEFAULT_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2.5 rounded-xl bg-seinan-dark hover:bg-seinan-primary text-white text-xs font-bold transition">
-              ▶ YouTube公式配信を見る
+              ${btnLabel}
             </a>
           </div>
         `;
@@ -691,7 +714,9 @@
             opponent: r[2] || "",
             venue: r[3] || "",
             status: r[4] || "UPCOMING",
-            url: r[5] || ""
+            url: r[5] || "",
+            score: r[6] || "",
+            result: r[7] || ""
           }));
           renderMatches(parsed);
         } else {
